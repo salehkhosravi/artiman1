@@ -1,0 +1,1624 @@
+<!doctype html>
+<html lang="fa" dir="rtl" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مجتمع فرهنگی ورزشی آرتمان</title>
+    <script src="/_sdk/element_sdk.js"></script>
+    <script src="/_sdk/data_sdk.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            font-family: 'Vazirmatn', sans-serif;
+            box-sizing: border-box;
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        /* استایل‌های عمومی */
+        .hero-gradient {
+            background: linear-gradient(135deg, #00115a 0%, #432363 100%);
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .smooth-scroll {
+            scroll-behavior: smooth;
+        }
+
+        /* استایل‌های موبایل */
+        @media (max-width: 768px) {
+            .mobile-hidden {
+                display: none !important;
+            }
+            
+            .mobile-block {
+                display: block !important;
+            }
+            
+            .mobile-flex-col {
+                flex-direction: column !important;
+            }
+            
+            .mobile-text-center {
+                text-align: center !important;
+            }
+            
+            .mobile-full-width {
+                width: 100% !important;
+            }
+            
+            .mobile-p-4 {
+                padding: 1rem !important;
+            }
+            
+            .mobile-text-lg {
+                font-size: 1.125rem !important;
+            }
+            
+            .mobile-text-2xl {
+                font-size: 1.5rem !important;
+            }
+            
+            .mobile-text-3xl {
+                font-size: 1.875rem !important;
+            }
+            
+            .mobile-py-12 {
+                padding-top: 3rem !important;
+                padding-bottom: 3rem !important;
+            }
+            
+            .mobile-space-y-4 > * + * {
+                margin-top: 1rem !important;
+            }
+            
+            /* هدر موبایل */
+            .mobile-header {
+                padding: 1rem !important;
+            }
+            
+            .mobile-nav {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            /* کاروسل موبایل */
+            .hero-carousel {
+                height: 400px !important;
+            }
+            
+            .hero-title {
+                font-size: 1.8rem !important;
+                line-height: 1.2 !important;
+            }
+            
+            .hero-subtitle {
+                font-size: 1rem !important;
+            }
+            
+            /* جدول زمان‌بندی موبایل */
+            .schedule-table {
+                display: block;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+            
+            .schedule-table table {
+                min-width: 600px;
+            }
+            
+            /* مربیان موبایل */
+            .coaches-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 1rem !important;
+                padding: 0.5rem !important;
+            }
+            
+            /* فرم‌های موبایل */
+            .mobile-form {
+                padding: 1.5rem !important;
+            }
+            
+            .form-input {
+                font-size: 16px !important; /* جلوگیری از زوم در iOS */
+            }
+            
+            /* فوتر موبایل */
+            .footer-grid {
+                grid-template-columns: 1fr !important;
+                gap: 2rem !important;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .coaches-grid {
+                grid-template-columns: 1fr !important;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                gap: 1rem;
+                width: 100%;
+            }
+            
+            .hero-buttons a,
+            .hero-buttons button {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .mobile-text-xs {
+                font-size: 0.75rem !important;
+            }
+            
+            .mobile-text-sm {
+                font-size: 0.875rem !important;
+            }
+            
+            .mobile-p-3 {
+                padding: 0.75rem !important;
+            }
+        }
+
+        /* استایل‌های اسکرول افقی بی‌نهایت - اصلاح شده برای RTL */
+        .infinite-scroll-container {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            padding: 2rem 0;
+        }
+
+        .infinite-scroll-wrapper {
+            display: flex;
+            width: max-content;
+            animation: infiniteScrollRTL 40s linear infinite; /* تغییر نام انیمیشن */
+        }
+
+        .infinite-scroll-wrapper:hover {
+            animation-play-state: paused;
+        }
+
+        /* انیمیشن اسکرول از راست به چپ برای RTL */
+        @keyframes infiniteScrollRTL {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(33.33%); /* تغییر جهت به راست به چپ */
+            }
+        }
+
+        /* انیمیشن معکوس برای آزمایش (در صورت نیاز) */
+        @keyframes infiniteScrollLTR {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-33.33%);
+            }
+        }
+
+        .service-card {
+            flex: 0 0 auto;
+            width: 280px;
+            height: 320px;
+            margin: 0 1rem;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-card-content {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            left: 0;
+            padding: 1.5rem;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            color: white;
+            transform: translateY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover .service-card-content {
+            transform: translateY(-10px);
+        }
+
+        /* ایجاد حلقه بی‌نهایت با جاوااسکریپت */
+        .service-card-original {
+            /* کارت‌های اصلی */
+        }
+
+        .service-card-clone {
+            /* کارت‌های کلون شده برای حلقه */
+        }
+
+        /* استایل‌های مخصوص تبلت */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .service-card {
+                width: 240px;
+                height: 280px;
+            }
+            
+            .tablet-grid-2 {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+        }
+
+        /* هامبورگر منو برای موبایل */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 300px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 25px rgba(0,0,0,0.1);
+            transition: right 0.3s ease;
+            z-index: 1000;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .mobile-menu.active {
+            right: 0;
+        }
+
+        .menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+
+        .menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* دکمه هامبورگر */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 21px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+            
+            .desktop-nav {
+                display: none !important;
+            }
+        }
+
+        .hamburger-line {
+            width: 100%;
+            height: 3px;
+            background: white;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.active .hamburger-line:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+
+        .hamburger.active .hamburger-line:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active .hamburger-line:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+        /* استایل‌های به‌بود یافته برای کارت‌ها */
+        .card-gradient-1 {
+            background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+        }
+
+        .card-gradient-2 {
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+        }
+
+        .card-gradient-3 {
+            background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+        }
+
+        .card-gradient-4 {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+
+        .card-gradient-5 {
+            background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+        }
+
+        .card-gradient-6 {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        }
+
+        .card-gradient-7 {
+            background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+        }
+
+        .card-gradient-8 {
+            background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+        }
+
+        /* استایل برای تاچ موبایل */
+        .touch-action-pan-y {
+            touch-action: pan-y;
+        }
+
+        /* جلوگیری از هایلایت در موبایل */
+        .no-tap-highlight {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* اصلاح جهت فلش‌ها برای RTL */
+        .rtl-arrow-left {
+            transform: rotate(180deg);
+        }
+        
+        .rtl-arrow-right {
+            transform: rotate(180deg);
+        }
+        
+        /* جهت اسکرول دستی RTL */
+        .rtl-scroll {
+            direction: rtl;
+        }
+    </style>
+</head>
+<body class="h-full w-full smooth-scroll no-tap-highlight">
+
+<!-- هامبورگر منو برای موبایل -->
+<div class="menu-overlay" id="menuOverlay"></div>
+<div class="mobile-menu" id="mobileMenu">
+    <div class="flex justify-between items-center mb-8">
+        <h3 class="text-xl font-bold text-gray-800">منو</h3>
+        <button onclick="closeMobileMenu()" class="text-2xl text-gray-600">✕</button>
+    </div>
+    <nav class="space-y-4">
+        <a href="#home" onclick="closeMobileMenu()" class="block py-3 px-4 hover:bg-gray-100 rounded-lg text-gray-800 font-medium">خانه</a>
+        <a href="#services" onclick="closeMobileMenu()" class="block py-3 px-4 hover:bg-gray-100 rounded-lg text-gray-800 font-medium">خدمات</a>
+        <a href="#pool-services" onclick="closeMobileMenu()" class="block py-3 px-4 hover:bg-gray-100 rounded-lg text-gray-800 font-medium">استخر تفریحی</a>
+        <a href="#schedule" onclick="closeMobileMenu()" class="block py-3 px-4 hover:bg-gray-100 rounded-lg text-gray-800 font-medium">زمان‌بندی</a>
+        <a href="#coaches" onclick="closeMobileMenu()" class="block py-3 px-4 hover:bg-gray-100 rounded-lg text-gray-800 font-medium">مربیان</a>
+        <a href="#contact" onclick="closeMobileMenu()" class="block py-3 px-4 hover:bg-gray-100 rounded-lg text-gray-800 font-medium">تماس</a>
+    </nav>
+    <div class="mt-8 pt-8 border-t border-gray-200">
+        <button onclick="openLoginModal()" class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+            ورود به پنل کاربری
+        </button>
+    </div>
+</div>
+
+<!-- Header -->
+<header class="hero-gradient text-white shadow-lg w-full mobile-header">
+    <nav class="mx-auto px-4 py-4 max-w-7xl">
+        <div class="flex justify-between items-center">
+            <h1 id="site-title" class="text-xl md:text-2xl font-bold">مجتمع فرهنگی ورزشی آرتیمان</h1>
+            <div class="flex items-center gap-4">
+                <!-- هامبورگر منو -->
+                <button class="hamburger" id="hamburgerBtn">
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                </button>
+                
+                <div class="desktop-nav hidden md:flex gap-6">
+                    <a href="#home" class="hover:text-blue-200 transition-colors">خانه</a>
+                    <a href="#services" class="hover:text-blue-200 transition-colors">خدمات</a>
+                    <a href="#pool-services" class="hover:text-blue-200 transition-colors">استخر تفریحی</a>
+                    <a href="#schedule" class="hover:text-blue-200 transition-colors">زمان‌بندی</a>
+                    <a href="#coaches" class="hover:text-blue-200 transition-colors">مربیان</a>
+                    <a href="#contact" class="hover:text-blue-200 transition-colors">تماس</a>
+                </div>
+                <button onclick="openLoginModal()" class="bg-white text-blue-600 px-4 md:px-6 py-2 rounded-full font-semibold hover:bg-blue-50 transition-colors flex items-center gap-2">
+                    <span>👤</span>
+                    <span class="hidden md:inline">پنل کاربری</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main class="w-full">
+
+<!-- Hero Section with Carousel -->
+<section id="home" class="relative w-full overflow-hidden">
+    <div id="heroCarousel" class="flex transition-transform duration-700 ease-in-out hero-carousel">
+        <!-- Slide 1 -->
+        <div class="min-w-full hero-gradient text-white flex items-center py-12 md:py-20">
+            <div class="mx-auto px-4 md:px-6 text-center max-w-7xl w-full">
+                <div class="text-4xl md:text-6xl mb-4 md:mb-6">🏊‍♂️</div>
+                <h2 class="text-2xl md:text-5xl font-bold mb-4 md:mb-6 hero-title">استخر مدرن و استاندارد</h2>
+                <p class="text-base md:text-xl mb-6 md:mb-8 opacity-90 hero-subtitle">استخر 50 متری با آب گرم و سرد، سونا و جکوزی</p>
+                <div class="flex flex-col md:flex-row justify-center gap-3 md:gap-4 hero-buttons">
+                    <a href="#services" class="bg-white text-blue-600 px-6 md:px-8 py-3 rounded-full font-semibold hover:bg-blue-50 transition-colors text-center">
+                        مشاهده خدمات
+                    </a>
+                    <button onclick="openLoginModal()" class="border-2 border-white text-white px-6 md:px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-blue-600 transition-colors">
+                        ورود به پنل کاربری
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 2 -->
+        <div class="min-w-full bg-gradient-to-br from-green-500 to-emerald-600 text-white flex items-center py-12 md:py-20">
+            <div class="mx-auto px-4 md:px-6 text-center max-w-7xl w-full">
+                <div class="text-4xl md:text-6xl mb-4 md:mb-6">⚽</div>
+                <h2 class="text-2xl md:text-5xl font-bold mb-4 md:mb-6 hero-title">مدرسه فوتبال حرفه‌ای</h2>
+                <p class="text-base md:text-xl mb-6 md:mb-8 opacity-90 hero-subtitle">آموزش توسط مربیان باتجربه و دارای مدرک</p>
+                <div class="flex flex-col md:flex-row justify-center gap-3 md:gap-4 hero-buttons">
+                    <a href="#services" class="bg-white text-green-600 px-6 md:px-8 py-3 rounded-full font-semibold hover:bg-green-50 transition-colors text-center">
+                        مشاهده خدمات
+                    </a>
+                    <button onclick="openLoginModal()" class="border-2 border-white text-white px-6 md:px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-green-600 transition-colors">
+                        ورود به پنل کاربری
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 3 -->
+        <div class="min-w-full bg-gradient-to-br from-purple-500 to-pink-600 text-white flex items-center py-12 md:py-20">
+            <div class="mx-auto px-4 md:px-6 text-center max-w-7xl w-full">
+                <div class="text-4xl md:text-6xl mb-4 md:mb-6">💪</div>
+                <h2 class="text-2xl md:text-5xl font-bold mb-4 md:mb-6 hero-title">باشگاه بدنسازی مجهز</h2>
+                <p class="text-base md:text-xl mb-6 md:mb-8 opacity-90 hero-subtitle">دستگاه‌های مدرن از برندهای معتبر جهانی</p>
+                <div class="flex flex-col md:flex-row justify-center gap-3 md:gap-4 hero-buttons">
+                    <a href="#services" class="bg-white text-purple-600 px-6 md:px-8 py-3 rounded-full font-semibold hover:bg-purple-50 transition-colors text-center">
+                        مشاهده خدمات
+                    </a>
+                    <button onclick="openLoginModal()" class="border-2 border-white text-white px-6 md:px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-purple-600 transition-colors">
+                        ورود به پنل کاربری
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 4 -->
+        <div class="min-w-full bg-gradient-to-br from-orange-500 to-yellow-600 text-white flex items-center py-12 md:py-20">
+            <div class="mx-auto px-4 md:px-6 text-center max-w-7xl w-full">
+                <div class="text-4xl md:text-6xl mb-4 md:mb-6">🧘‍♀️</div>
+                <h2 class="text-2xl md:text-5xl font-bold mb-4 md:mb-6 hero-title">کلاس‌های یوگا و پیلاتس</h2>
+                <p class="text-base md:text-xl mb-6 md:mb-8 opacity-90 hero-subtitle">فضای آرام برای تمرینات ذهن و بدن</p>
+                <div class="flex flex-col md:flex-row justify-center gap-3 md:gap-4 hero-buttons">
+                    <a href="#services" class="bg-white text-orange-600 px-6 md:px-8 py-3 rounded-full font-semibold hover:bg-orange-50 transition-colors text-center">
+                        مشاهده خدمات
+                    </a>
+                    <button onclick="openLoginModal()" class="border-2 border-white text-white px-6 md:px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-orange-600 transition-colors">
+                        ورود به پنل کاربری
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 5 -->
+        <div class="min-w-full bg-gradient-to-br from-cyan-500 to-blue-600 text-white flex items-center py-12 md:py-20">
+            <div class="mx-auto px-4 md:px-6 text-center max-w-7xl w-full">
+                <div class="text-4xl md:text-6xl mb-4 md:mb-6">👨‍🏫</div>
+                <h2 class="text-2xl md:text-5xl font-bold mb-4 md:mb-6 hero-title">مربیان مجرب و حرفه‌ای</h2>
+                <p class="text-base md:text-xl mb-6 md:mb-8 opacity-90 hero-subtitle">بیش از 10 مربی با مدارک بین‌المللی</p>
+                <div class="flex flex-col md:flex-row justify-center gap-3 md:gap-4 hero-buttons">
+                    <a href="#coaches" class="bg-white text-cyan-600 px-6 md:px-8 py-3 rounded-full font-semibold hover:bg-cyan-50 transition-colors text-center">
+                        مشاهده مربیان
+                    </a>
+                    <button onclick="openLoginModal()" class="border-2 border-white text-white px-6 md:px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-cyan-600 transition-colors">
+                        ورود به پنل کاربری
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Navigation Dots -->
+    <div class="absolute bottom-4 md:bottom-8 left-1/2 transform -translate-x-1/2 flex gap-2 md:gap-3 z-10">
+        <button onclick="goToSlide(0)" class="hero-dot w-3 h-3 rounded-full bg-white transition-all duration-300 opacity-100"></button>
+        <button onclick="goToSlide(1)" class="hero-dot w-3 h-3 rounded-full bg-white transition-all duration-300 opacity-50"></button>
+        <button onclick="goToSlide(2)" class="hero-dot w-3 h-3 rounded-full bg-white transition-all duration-300 opacity-50"></button>
+        <button onclick="goToSlide(3)" class="hero-dot w-3 h-3 rounded-full bg-white transition-all duration-300 opacity-50"></button>
+        <button onclick="goToSlide(4)" class="hero-dot w-3 h-3 rounded-full bg-white transition-all duration-300 opacity-50"></button>
+    </div>
+    
+    <!-- Navigation Arrows -->
+    <button onclick="nextSlide()" class="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 bg-white bg-opacity-30 hover:bg-opacity-50 rounded-full p-2 md:p-3 transition-all z-10">
+        <svg class="w-5 h-5 md:w-6 md:h-6 text-white rtl-arrow-left" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M15 19l-7-7 7-7"></path>
+        </svg>
+    </button>
+    <button onclick="prevSlide()" class="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 bg-white bg-opacity-30 hover:bg-opacity-50 rounded-full p-2 md:p-3 transition-all z-10">
+        <svg class="w-5 h-5 md:w-6 md:h-6 text-white rtl-arrow-right" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7"></path>
+        </svg>
+    </button>
+</section>
+
+<!-- بخش خدمات استخر تفریحی با اسکرول افقی بی‌نهایت - اصلاح شده RTL -->
+<section id="pool-services" class="py-8 md:py-16 bg-gradient-to-br from-blue-50 to-cyan-50">
+    <div class="mx-auto px-4 max-w-7xl">
+        <div class="text-center mb-8 md:mb-12">
+            <h2 class="text-2xl md:text-4xl font-bold text-gray-800 mb-3">🏊 خدمات استخر تفریحی</h2>
+            <p class="text-gray-600 md:text-lg">بهترین تجربه آبی را با ما داشته باشید</p>
+        </div>
+        
+        <div class="infinite-scroll-container rtl-scroll">
+            <div class="infinite-scroll-wrapper" id="infiniteScroll">
+                <!-- کارت‌های اصلی -->
+                <!-- این کارت‌ها با جاوااسکریپت کلون می‌شوند -->
+            </div>
+        </div>
+        
+        <div class="mt-8 text-center">
+            <p class="text-gray-500 text-sm md:text-base"></p>
+        </div>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section id="services" class="py-12 md:py-20 bg-gray-50 w-full">
+    <div class="mx-auto px-4 md:px-6 max-w-7xl">
+        <h2 class="text-2xl md:text-4xl font-bold text-center text-gray-800 mb-8 md:mb-16">فعالیت ما</h2>
+        
+        <!-- Main Services -->
+        <div class="grid md:grid-cols-2 gap-6 md:gap-12 max-w-6xl mx-auto mb-12 md:mb-20">
+            <!-- Swimming Pool Card -->
+            <div class="bg-white rounded-xl md:rounded-2xl shadow-lg overflow-hidden card-hover">
+                <div class="bg-blue-500 p-6 md:p-8 text-center">
+                    <div class="text-4xl md:text-6xl mb-3 md:mb-4">🏊‍♂️</div>
+                    <h3 id="pool-title" class="text-xl md:text-2xl font-bold text-white">استخر عمومی آرتیمان</h3>
+                </div>
+                <div class="p-6 md:p-8">
+                    <p id="pool-description" class="text-gray-600 mb-4 md:mb-6 leading-relaxed text-sm md:text-base">
+                        استخر مدرن با آب گرم و سرد، مناسب برای تمام سنین. امکانات کامل شامل رختکن، دوش و سونا
+                    </p>
+                    <div class="space-y-2 md:space-y-3">
+                        <div class="flex items-center gap-2">
+                            <span class="text-green-500">✓</span>
+                            <span class="text-gray-700 text-sm md:text-base">استخر 50 متری استاندارد</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-green-500">✓</span>
+                            <span class="text-gray-700 text-sm md:text-base">کلاس‌های آموزش شنا</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-green-500">✓</span>
+                            <span class="text-gray-700 text-sm md:text-base">سونا و جکوزی</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Football School Card -->
+            <div class="bg-white rounded-xl md:rounded-2xl shadow-lg overflow-hidden card-hover">
+                <div class="bg-green-500 p-6 md:p-8 text-center">
+                    <div class="text-4xl md:text-6xl mb-3 md:mb-4">⚽</div>
+                    <h3 id="football-title" class="text-xl md:text-2xl font-bold text-white">مدرسه فوتبال آرتیمان</h3>
+                </div>
+                <div class="p-6 md:p-8">
+                    <p id="football-description" class="text-gray-600 mb-4 md:mb-6 leading-relaxed text-sm md:text-base">
+                        آموزش حرفه‌ای فوتبال توسط مربیان باتجربه. مناسب برای کودکان و نوجوانان
+                    </p>
+                    <div class="space-y-2 md:space-y-3">
+                        <div class="flex items-center gap-2">
+                            <span class="text-green-500">✓</span>
+                            <span class="text-gray-700 text-sm md:text-base">زمین چمن و سالن اختصاصی</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-green-500">✓</span>
+                            <span class="text-gray-700 text-sm md:text-base">مربیان دارای مدرک</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-green-500">✓</span>
+                            <span class="text-gray-700 text-sm md:text-base">برگزاری مسابقات</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Additional Features -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 max-w-6xl mx-auto">
+            <div class="bg-white p-4 md:p-6 rounded-xl shadow text-center card-hover">
+                <div class="text-3xl md:text-4xl mb-2 md:mb-3">💪</div>
+                <h4 class="font-semibold text-gray-800 mb-1 md:mb-2 text-sm md:text-base">باشگاه بدنسازی</h4>
+                <p class="text-xs md:text-sm text-gray-600">دستگاه‌های مدرن</p>
+            </div>
+            <div class="bg-white p-4 md:p-6 rounded-xl shadow text-center card-hover">
+                <div class="text-3xl md:text-4xl mb-2 md:mb-3">🧘‍♀️</div>
+                <h4 class="font-semibold text-gray-800 mb-1 md:mb-2 text-sm md:text-base">کلاس یوگا</h4>
+                <p class="text-xs md:text-sm text-gray-600">آرامش و تناسب</p>
+            </div>
+            <div class="bg-white p-4 md:p-6 rounded-xl shadow text-center card-hover">
+                <div class="text-3xl md:text-4xl mb-2 md:mb-3">🏃‍♂️</div>
+                <h4 class="font-semibold text-gray-800 mb-1 md:mb-2 text-sm md:text-base">پیش دو</h4>
+                <p class="text-xs md:text-sm text-gray-600">دویدن در فضای باز</p>
+            </div>
+            <div class="bg-white p-4 md:p-6 rounded-xl shadow text-center card-hover">
+                <div class="text-3xl md:text-4xl mb-2 md:mb-3">🥗</div>
+                <h4 class="font-semibold text-gray-800 mb-1 md:mb-2 text-sm md:text-base">مشاوره تغذیه</h4>
+                <p class="text-xs md:text-sm text-gray-600">برنامه غذایی حرفه‌ای</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Schedule Section -->
+<section id="schedule" class="py-12 md:py-20 bg-white w-full">
+    <div class="mx-auto px-4 md:px-6 max-w-7xl">
+        <h2 class="text-2xl md:text-4xl font-bold text-center text-gray-800 mb-8 md:mb-16">زمان‌بندی تفریحی استخر</h2>
+        <div class="max-w-4xl mx-auto mb-8 md:mb-12">
+            <div class="bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg md:rounded-xl shadow-lg p-6 md:p-8 text-white text-center mb-6 md:mb-8">
+                <p class="text-lg md:text-xl font-bold mb-3 md:mb-4">🏊‍♂️ روزهای زوج: ویژه آقایان</p>
+                <p class="text-lg md:text-xl font-bold">🏊‍♀️ روزهای فرد: ویژه خانم‌ها</p>
+            </div>
+            <div class="bg-white rounded-lg md:rounded-xl shadow-lg overflow-hidden schedule-table">
+                <table class="w-full">
+                    <thead>
+                        <tr class="bg-gradient-to-r from-blue-500 to-purple-600 text-white">
+                            <th class="py-3 md:py-4 px-4 md:px-6 text-center font-bold text-sm md:text-base">روز هفته</th>
+                            <th class="py-3 md:py-4 px-4 md:px-6 text-center font-bold text-sm md:text-base">سانس اول</th>
+                            <th class="py-3 md:py-4 px-4 md:px-6 text-center font-bold text-sm md:text-base">سانس دوم</th>
+                            <th class="py-3 md:py-4 px-4 md:px-6 text-center font-bold text-sm md:text-base">سانس سوم</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+                        <tr class="bg-blue-50 hover:bg-blue-100 transition-colors">
+                            <td class="py-3 md:py-4 px-4 md:px-6 text-center font-semibold">
+                                <div class="flex items-center justify-center gap-2">
+                                    <span class="text-sm md:text-base">شنبه</span>
+                                    <span class="text-xl md:text-2xl">👨</span>
+                                </div>
+                            </td>
+                            <td class="py-3 md:py-4 px-4 md:px-6 text-center text-sm md:text-base">8:00 - 10:00</td>
+                            <td class="py-3 md:py-4 px-4 md:px-6 text-center text-sm md:text-base">14:00 - 16:00</td>
+                            <td class="py-3 md:py-4 px-4 md:px-6 text-center text-sm md:text-base">18:00 - 20:00</td>
+                        </tr>
+                        <tr class="bg-pink-50 hover:bg-pink-100 transition-colors">
+                            <td class="py-3 md:py-4 px-4 md:px-6 text-center font-semibold">
+                                <div class="flex items-center justify-center gap-2">
+                                    <span class="text-sm md:text-base">یکشنبه</span>
+                                    <span class="text-xl md:text-2xl">👩</span>
+                                </div>
+                            </td>
+                            <td class="py-3 md:py-4 px-4 md:px-6 text-center text-sm md:text-base">8:00 - 10:00</td>
+                            <td class="py-3 md:py-4 px-4 md:px-6 text-center text-sm md:text-base">14:00 - 16:00</td>
+                            <td class="py-3 md:py-4 px-4 md:px-6 text-center text-sm md:text-base">18:00 - 20:00</td>
+                        </tr>
+                        <tr class="bg-blue-50 hover:bg-blue-100 transition-colors">
+                            <td class="py-3 md:py-4 px-4 md:px-6 text-center font-semibold">
+                                <div class="flex items-center justify-center gap-2">
+                                    <span class="text-sm md:text-base">دوشنبه</span>
+                                    <span class="text-xl md:text-2xl">👨</span>
+                                </div>
+                            </td>
+                            <td class="py-3 md:py-4 px-4 md:px-6 text-center text-sm md:text-base">8:00 - 10:00</td>
+                            <td class="py-3 md:py-4 px-4 md:px-6 text-center text-sm md:text-base">14:00 - 16:00</td>
+                            <td class="py-3 md:py-4 px-4 md:px-6 text-center text-sm md:text-base">18:00 - 20:00</td>
+                        </tr>
+                        <tr class="bg-pink-50 hover:bg-pink-100 transition-colors">
+                            <td class="py-3 md:py-4 px-4 md:px-6 text-center font-semibold">
+                                <div class="flex items-center justify-center gap-2">
+                                    <span class="text-sm md:text-base">سه‌شنبه</span>
+                                    <span class="text-xl md:text-2xl">👩</span>
+                                </div>
+                            </td>
+                            <td class="py-3 md:py-4 px-4 md:px-6 text-center text-sm md:text-base">8:00 - 10:00</td>
+                            <td class="py-3 md:py-4 px-4 md:px-6 text-center text-sm md:text-base">14:00 - 16:00</td>
+                            <td class="py-3 md:py-4 px-4 md:px-6 text-center text-sm md:text-base">18:00 - 20:00</td>
+                        </tr>
+                        <tr class="bg-blue-50 hover:bg-blue-100 transition-colors">
+                            <td class="py-3 md:py-4 px-4 md:px-6 text-center font-semibold">
+                                <div class="flex items-center justify-center gap-2">
+                                    <span class="text-sm md:text-base">چهارشنبه</span>
+                                    <span class="text-xl md:text-2xl">👨</span>
+                                </div>
+                            </td>
+                            <td class="py-3 md:py-4 px-4 md:px-6 text-center text-sm md:text-base">8:00 - 10:00</td>
+                            <td class="py-3 md:py-4 px-4 md:px-6 text-center text-sm md:text-base">14:00 - 16:00</td>
+                            <td class="py-3 md:py-4 px-4 md:px-6 text-center text-sm md:text-base">18:00 - 20:00</td>
+                        </tr>
+                        <tr class="bg-pink-50 hover:bg-pink-100 transition-colors">
+                            <td class="py-3 md:py-4 px-4 md:px-6 text-center font-semibold">
+                                <div class="flex items-center justify-center gap-2">
+                                    <span class="text-sm md:text-base">پنجشنبه</span>
+                                    <span class="text-xl md:text-2xl">👩</span>
+                                </div>
+                            </td>
+                            <td class="py-3 md:py-4 px-4 md:px-6 text-center text-sm md:text-base">8:00 - 10:00</td>
+                            <td class="py-3 md:py-4 px-4 md:px-6 text-center text-sm md:text-base">14:00 - 16:00</td>
+                            <td class="py-3 md:py-4 px-4 md:px-6 text-center text-sm md:text-base">18:00 - 20:00</td>
+                        </tr>
+                        <tr class="bg-green-50 hover:bg-green-100 transition-colors">
+                            <td class="py-3 md:py-4 px-4 md:px-6 text-center font-semibold">
+                                <div class="flex items-center justify-center gap-2">
+                                    <span class="text-sm md:text-base">جمعه</span>
+                                    <span class="text-xl md:text-2xl">👨👩</span>
+                                </div>
+                            </td>
+                            <td class="py-3 md:py-4 px-4 md:px-6 text-center">
+                                <div class="text-xs md:text-sm">
+                                    <p class="text-blue-600 font-semibold">آقایان: 8:00 - 12:00</p>
+                                    <p class="text-pink-600 font-semibold">خانم‌ها: 14:00 - 18:00</p>
+                                </div>
+                            </td>
+                            <td class="py-3 md:py-4 px-4 md:px-6 text-center" colspan="2">
+                                <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-xs md:text-sm font-semibold">سانس‌های ویژه تعطیلات</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="mt-6 md:mt-8 bg-blue-50 border-r-4 border-blue-500 p-4 md:p-6 rounded-lg">
+                <h3 class="font-bold text-gray-800 mb-3 flex items-center gap-2">
+                    <span class="text-lg md:text-xl">ℹ️</span>
+                    <span class="text-sm md:text-base">نکات مهم:</span>
+                </h3>
+                <ul class="space-y-2 text-gray-700 text-sm md:text-base">
+                    <li class="flex items-start gap-2">
+                        <span class="text-green-500 font-bold">•</span>
+                        <span>ظرفیت هر سانس: 150 نفر</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-green-500 font-bold">•</span>
+                        <span>رزرو قبلی الزامی است</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-green-500 font-bold">•</span>
+                        <span>لطفاً 15 دقیقه قبل از شروع سانس حضور داشته باشید</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-green-500 font-bold">•</span>
+                        <span>داشتن کلاه شنا و لباس شنا مناسب الزامی است</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Coaches Section -->
+<section id="coaches" class="py-12 md:py-20 bg-gray-50 w-full">
+    <div class="mx-auto px-4 md:px-6 max-w-7xl">
+        <h2 class="text-2xl md:text-4xl font-bold text-center text-gray-800 mb-8 md:mb-16">مربیان ما</h2>
+        <div class="relative max-w-6xl mx-auto">
+            <!-- Carousel Container -->
+            <div class="overflow-hidden rounded-xl md:rounded-2xl">
+                <div id="coachesCarousel" class="flex transition-transform duration-500 ease-in-out">
+                    <!-- Page 1 - Coaches 1-5 -->
+                    <div class="min-w-full grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 px-4 coaches-grid">
+                        <!-- مربی 1 -->
+                        <div class="bg-white rounded-xl shadow-lg p-4 md:p-6 text-center">
+                            <div class="w-16 h-16 md:w-24 md:h-24 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full mx-auto mb-3 md:mb-4 flex items-center justify-center text-2xl md:text-4xl text-white shadow-lg">
+                                👨‍🏫
+                            </div>
+                            <h3 class="text-base md:text-lg font-bold text-gray-800 mb-1 md:mb-2">احمد محمدی</h3>
+                            <p class="text-blue-600 font-bold text-xs md:text-sm mb-2 md:mb-3">مربی شنا</p>
+                            <p class="text-gray-600 text-xs leading-relaxed">
+                                15 سال سابقه<br>
+                                مدرک بین‌المللی<br>
+                                قهرمان کشور
+                            </p>
+                        </div>
+                        
+                        <!-- مربی 2 -->
+                        <div class="bg-white rounded-xl shadow-lg p-4 md:p-6 text-center">
+                            <div class="w-16 h-16 md:w-24 md:h-24 bg-gradient-to-br from-green-400 to-green-600 rounded-full mx-auto mb-3 md:mb-4 flex items-center justify-center text-2xl md:text-4xl text-white shadow-lg">
+                                👨‍🏫
+                            </div>
+                            <h3 class="text-base md:text-lg font-bold text-gray-800 mb-1 md:mb-2">رضا کریمی</h3>
+                            <p class="text-green-600 font-bold text-xs md:text-sm mb-2 md:mb-3">مربی فوتبال</p>
+                            <p class="text-gray-600 text-xs leading-relaxed">
+                                مدرک AFC<br>
+                                تجربه لیگ برتر<br>
+                                مربی تیم ملی
+                            </p>
+                        </div>
+                        
+                        <!-- مربی 3 -->
+                        <div class="bg-white rounded-xl shadow-lg p-4 md:p-6 text-center">
+                            <div class="w-16 h-16 md:w-24 md:h-24 bg-gradient-to-br from-purple-400 to-purple-600 rounded-full mx-auto mb-3 md:mb-4 flex items-center justify-center text-2xl md:text-4xl text-white shadow-lg">
+                                👩‍🏫
+                            </div>
+                            <h3 class="text-base md:text-lg font-bold text-gray-800 mb-1 md:mb-2">مریم احمدی</h3>
+                            <p class="text-purple-600 font-bold text-xs md:text-sm mb-2 md:mb-3">مربی یوگا</p>
+                            <p class="text-gray-600 text-xs leading-relaxed">
+                                مدرک بین‌المللی<br>
+                                10 سال تجربه<br>
+                                یوگای درمانی
+                            </p>
+                        </div>
+                        
+                        <!-- مربی 4 -->
+                        <div class="bg-white rounded-xl shadow-lg p-4 md:p-6 text-center">
+                            <div class="w-16 h-16 md:w-24 md:h-24 bg-gradient-to-br from-orange-400 to-orange-600 rounded-full mx-auto mb-3 md:mb-4 flex items-center justify-center text-2xl md:text-4xl text-white shadow-lg">
+                                👨‍🏫
+                            </div>
+                            <h3 class="text-base md:text-lg font-bold text-gray-800 mb-1 md:mb-2">علی رضایی</h3>
+                            <p class="text-orange-600 font-bold text-xs md:text-sm mb-2 md:mb-3">مربی بدنسازی</p>
+                            <p class="text-gray-600 text-xs leading-relaxed">
+                                مدرک ISSA<br>
+                                12 سال سابقه<br>
+                                تغذیه ورزشی
+                            </p>
+                        </div>
+                        
+                        <!-- مربی 5 -->
+                        <div class="bg-white rounded-xl shadow-lg p-4 md:p-6 text-center">
+                            <div class="w-16 h-16 md:w-24 md:h-24 bg-gradient-to-br from-pink-400 to-pink-600 rounded-full mx-auto mb-3 md:mb-4 flex items-center justify-center text-2xl md:text-4xl text-white shadow-lg">
+                                👩‍🏫
+                            </div>
+                            <h3 class="text-base md:text-lg font-bold text-gray-800 mb-1 md:mb-2">زهرا حسینی</h3>
+                            <p class="text-pink-600 font-bold text-xs md:text-sm mb-2 md:mb-3">مربی پیلاتس</p>
+                            <p class="text-gray-600 text-xs leading-relaxed">
+                                مدرک PMA<br>
+                                8 سال تجربه<br>
+                                تمرینات اصلاحی
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Page 2 - Coaches 6-10 -->
+                    <div class="min-w-full grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 px-4 coaches-grid">
+                        <!-- مربی 6 -->
+                        <div class="bg-white rounded-xl shadow-lg p-4 md:p-6 text-center">
+                            <div class="w-16 h-16 md:w-24 md:h-24 bg-gradient-to-br from-red-400 to-red-600 rounded-full mx-auto mb-3 md:mb-4 flex items-center justify-center text-2xl md:text-4xl text-white shadow-lg">
+                                👨‍🏫
+                            </div>
+                            <h3 class="text-base md:text-lg font-bold text-gray-800 mb-1 md:mb-2">حسین نوری</h3>
+                            <p class="text-red-600 font-bold text-xs md:text-sm mb-2 md:mb-3">مربی بوکس</p>
+                            <p class="text-gray-600 text-xs leading-relaxed">
+                                قهرمان کشور<br>
+                                مدرک AIBA<br>
+                                آمادگی رزمی
+                            </p>
+                        </div>
+                        
+                        <!-- مربی 7 -->
+                        <div class="bg-white rounded-xl shadow-lg p-4 md:p-6 text-center">
+                            <div class="w-16 h-16 md:w-24 md:h-24 bg-gradient-to-br from-teal-400 to-teal-600 rounded-full mx-auto mb-3 md:mb-4 flex items-center justify-center text-2xl md:text-4xl text-white shadow-lg">
+                                👩‍🏫
+                            </div>
+                            <h3 class="text-base md:text-lg font-bold text-gray-800 mb-1 md:mb-2">فاطمه کاظمی</h3>
+                            <p class="text-teal-600 font-bold text-xs md:text-sm mb-2 md:mb-3">مربی ایروبیک</p>
+                            <p class="text-gray-600 text-xs leading-relaxed">
+                                مدرک AFAA<br>
+                                7 سال سابقه<br>
+                                زومبا و رقص
+                            </p>
+                        </div>
+                        
+                        <!-- مربی 8 -->
+                        <div class="bg-white rounded-xl shadow-lg p-4 md:p-6 text-center">
+                            <div class="w-16 h-16 md:w-24 md:h-24 bg-gradient-to-br from-indigo-400 to-indigo-600 rounded-full mx-auto mb-3 md:mb-4 flex items-center justify-center text-2xl md:text-4xl text-white shadow-lg">
+                                👨‍🏫
+                            </div>
+                            <h3 class="text-base md:text-lg font-bold text-gray-800 mb-1 md:mb-2">محمد صادقی</h3>
+                            <p class="text-indigo-600 font-bold text-xs md:text-sm mb-2 md:mb-3">مربی تکواندو</p>
+                            <p class="text-gray-600 text-xs leading-relaxed">
+                                کمربند مشکی<br>
+                                مدرک کوکیوون<br>
+                                مربی تیم ملی
+                            </p>
+                        </div>
+                        
+                        <!-- مربی 9 -->
+                        <div class="bg-white rounded-xl shadow-lg p-4 md:p-6 text-center">
+                            <div class="w-16 h-16 md:w-24 md:h-24 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-full mx-auto mb-3 md:mb-4 flex items-center justify-center text-2xl md:text-4xl text-white shadow-lg">
+                                👩‍🏫
+                            </div>
+                            <h3 class="text-base md:text-lg font-bold text-gray-800 mb-1 md:mb-2">سارا امینی</h3>
+                            <p class="text-yellow-600 font-bold text-xs md:text-sm mb-2 md:mb-3">مربی شنا کودکان</p>
+                            <p class="text-gray-600 text-xs leading-relaxed">
+                                مدرک ASA<br>
+                                9 سال تجربه<br>
+                                آموزش کودک محور
+                            </p>
+                        </div>
+                        
+                        <!-- مربی 10 -->
+                        <div class="bg-white rounded-xl shadow-lg p-4 md:p-6 text-center">
+                            <div class="w-16 h-16 md:w-24 md:h-24 bg-gradient-to-br from-cyan-400 to-cyan-600 rounded-full mx-auto mb-3 md:mb-4 flex items-center justify-center text-2xl md:text-4xl text-white shadow-lg">
+                                👨‍🏫
+                            </div>
+                            <h3 class="text-base md:text-lg font-bold text-gray-800 mb-1 md:mb-2">امیر حسن‌زاده</h3>
+                            <p class="text-cyan-600 font-bold text-xs md:text-sm mb-2 md:mb-3">مربی کراس فیت</p>
+                            <p class="text-gray-600 text-xs leading-relaxed">
+                                مدرک CF-L2<br>
+                                6 سال سابقه<br>
+                                تمرینات عمکردی
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Navigation Dots -->
+            <div class="flex justify-center mt-6 md:mt-8 gap-2 md:gap-3">
+                <button onclick="goToCoach(0)" class="coach-dot w-3 h-3 rounded-full bg-blue-500 transition-all duration-300"></button>
+                <button onclick="goToCoach(1)" class="coach-dot w-3 h-3 rounded-full bg-gray-300 transition-all duration-300"></button>
+            </div>
+            
+            <!-- Navigation Arrows -->
+            <button onclick="nextCoach()" class="absolute right-0 top-1/2 -translate-y-1/2 -translate-x-1/2 bg-white rounded-full p-2 md:p-3 shadow-lg hover:bg-gray-100 transition-colors z-10 hidden md:block">
+                <svg class="w-5 h-5 md:w-6 md:h-6 text-gray-700 rtl-arrow-left" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                </svg>
+            </button>
+            <button onclick="prevCoach()" class="absolute left-0 top-1/2 -translate-y-1/2 translate-x-1/2 bg-white rounded-full p-2 md:p-3 shadow-lg hover:bg-gray-100 transition-colors z-10 hidden md:block">
+                <svg class="w-5 h-5 md:w-6 md:h-6 text-gray-700 rtl-arrow-right" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                </svg>
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="py-12 md:py-20 bg-white w-full">
+    <div class="mx-auto px-4 md:px-6 max-w-7xl">
+        <h2 id="contact-title" class="text-2xl md:text-4xl font-bold text-center text-gray-800 mb-8 md:mb-16">تماس با ما</h2>
+        <div class="grid md:grid-cols-2 gap-8 md:gap-12 max-w-5xl mx-auto">
+            <!-- Contact Form -->
+            <div class="bg-white rounded-xl shadow-lg p-6 md:p-8 mobile-form">
+                <h3 class="text-xl md:text-2xl font-bold text-gray-800 mb-4 md:mb-6">فرم تماس</h3>
+                <form id="contactForm" class="space-y-4">
+                    <div>
+                        <label for="name" class="block text-gray-700 font-semibold mb-2 text-sm md:text-base">نام و نام خانوادگی</label>
+                        <input type="text" id="name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 form-input" required>
+                    </div>
+                    <div>
+                        <label for="email" class="block text-gray-700 font-semibold mb-2 text-sm md:text-base">ایمیل</label>
+                        <input type="email" id="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 form-input" required>
+                    </div>
+                    <div>
+                        <label for="phone" class="block text-gray-700 font-semibold mb-2 text-sm md:text-base">تلفن</label>
+                        <input type="tel" id="phone" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 form-input" required>
+                    </div>
+                    <div>
+                        <label for="service" class="block text-gray-700 font-semibold mb-2 text-sm md:text-base">خدمت مورد نظر</label>
+                        <select id="service" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 form-input" required>
+                            <option value="">انتخاب کنید</option>
+                            <option value="pool">استخر</option>
+                            <option value="football">فوتبال</option>
+                            <option value="gym">بدنسازی</option>
+                            <option value="yoga">یوگا</option>
+                            <option value="other">سایر</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="message" class="block text-gray-700 font-semibold mb-2 text-sm md:text-base">پیام</label>
+                        <textarea id="message" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 form-input" required></textarea>
+                    </div>
+                    <button type="submit" id="submitBtn" class="w-full bg-gradient-to-r from-blue-500 to-purple-600 text-white py-3 rounded-lg font-semibold hover:from-blue-600 hover:to-purple-700 transition-all text-sm md:text-base">
+                        ارسال پیام
+                    </button>
+                </form>
+            </div>
+            
+            <!-- Contact Info -->
+            <div>
+                <div class="bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl shadow-lg p-6 md:p-8 text-white mb-6">
+                    <h3 class="text-xl md:text-2xl font-bold mb-4 md:mb-6">اطلاعات تماس</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-3">
+                            <span class="text-xl md:text-2xl">📍</span>
+                            <div>
+                                <p class="font-semibold text-sm md:text-base">آدرس</p>
+                                <p class="opacity-90 text-xs md:text-sm">خمینی، فیروزآباد مجتمع کارگران</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="text-xl md:text-2xl">📞</span>
+                            <div>
+                                <p class="font-semibold text-sm md:text-base">تلفن</p>
+                                <p class="opacity-90 text-xs md:text-sm">08646223233</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="text-xl md:text-2xl">✉️</span>
+                            <div>
+                                <p class="font-semibold text-sm md:text-base">ایمیل</p>
+                                <p class="opacity-90 text-xs md:text-sm">info@aquasport.ir</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="text-xl md:text-2xl">🕒</span>
+                            <div>
+                                <p class="font-semibold text-sm md:text-base">ساعات کاری</p>
+                                <p class="opacity-90 text-xs md:text-sm">شنبه تا پنجشنبه: 6 صبح - 11 شب</p>
+                                <p class="opacity-90 text-xs md:text-sm">جمعه: 8 صبح - 10 شب</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-100 rounded-xl p-6 text-center">
+                    <h4 class="font-bold text-gray-800 mb-3 text-sm md:text-base">ما را در شبکه‌های اجتماعی دنبال کنید</h4>
+                    <div class="flex justify-center gap-4 text-2xl md:text-3xl">
+                        <a href="#" class="hover:scale-110 transition-transform">📱</a>
+                        <a href="#" class="hover:scale-110 transition-transform">📬</a>
+                        <a href="#" class="hover:scale-110 transition-transform">📲</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- Footer -->
+<footer class="bg-gradient-to-br from-gray-800 to-gray-900 text-white py-8 md:py-12 w-full">
+    <div class="mx-auto px-4 md:px-6 max-w-7xl">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 md:gap-8 mb-6 md:mb-8 footer-grid">
+            <!-- About Section -->
+            <div>
+                <h3 class="text-lg md:text-xl font-bold mb-3 md:mb-4 text-blue-400">درباره ما</h3>
+                <p id="footer-about" class="text-gray-300 text-xs md:text-sm leading-relaxed">
+                    مجتمع ورزشی آرتمان با بیش از 10 سال سابقه، ارائه‌دهنده بهترین خدمات ورزشی در سطح شهر
+                </p>
+            </div>
+            
+            <!-- Quick Links -->
+            <div>
+                <h3 class="text-lg md:text-xl font-bold mb-3 md:mb-4 text-blue-400">دسترسی سریع</h3>
+                <ul class="space-y-2 text-xs md:text-sm">
+                    <li><a href="#home" class="text-gray-300 hover:text-blue-400 transition-colors">خانه</a></li>
+                    <li><a href="#services" class="text-gray-300 hover:text-blue-400 transition-colors">خدمات</a></li>
+                    <li><a href="#pool-services" class="text-gray-300 hover:text-blue-400 transition-colors">استخر تفریحی</a></li>
+                    <li><a href="#schedule" class="text-gray-300 hover:text-blue-400 transition-colors">زمان‌بندی</a></li>
+                    <li><a href="#coaches" class="text-gray-300 hover:text-blue-400 transition-colors">مربیان</a></li>
+                    <li><a href="#contact" class="text-gray-300 hover:text-blue-400 transition-colors">تماس با ما</a></li>
+                </ul>
+            </div>
+            
+            <!-- Contact Info -->
+            <div>
+                <h3 class="text-lg md:text-xl font-bold mb-3 md:mb-4 text-blue-400">تماس با ما</h3>
+                <ul class="space-y-3 text-xs md:text-sm">
+                    <li class="flex items-center gap-2 text-gray-300">
+                        <span>📞</span>
+                        <span id="footer-phone">08646223232</span>
+                    </li>
+                    <li class="flex items-center gap-2 text-gray-300">
+                        <span>✉️</span>
+                        <span id="footer-email">info@aquasport.ir</span>
+                    </li>
+                    <li class="flex items-start gap-2 text-gray-300">
+                        <span>📍</span>
+                        <span id="footer-address">خمینی فیروز آباد مجتمع کارگران</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Social Media -->
+            <div>
+                <h3 class="text-lg md:text-xl font-bold mb-3 md:mb-4 text-blue-400">شبکه‌های اجتماعی</h3>
+                <p class="text-gray-300 text-xs md:text-sm mb-4">ما را دنبال کنید</p>
+                <div class="space-y-3">
+                    <a href="https://instagram.com/aquasport" target="_blank" rel="noopener noreferrer" id="instagram-link" class="flex items-center gap-3 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 rounded-lg p-3 transition-all transform hover:scale-105">
+                        <span class="text-xl md:text-2xl">📷</span>
+                        <div class="text-right">
+                            <p class="font-semibold text-xs md:text-sm">اینستاگرام</p>
+                            <p class="text-xs opacity-90" id="instagram-username">@aquasport</p>
+                        </div>
+                    </a>
+                    <a href="https://eitaa.com/aquasport" target="_blank" rel="noopener noreferrer" id="eitaa-link" class="flex items-center gap-3 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 rounded-lg p-3 transition-all transform hover:scale-105">
+                        <span class="text-xl md:text-2xl">📬</span>
+                        <div class="text-right">
+                            <p class="font-semibold text-xs md:text-sm">ایتا</p>
+                            <p class="text-xs opacity-90" id="eitaa-username">@aquasport</p>
+                        </div>
+                    </a>
+                    <a href="https://t.me/aquasport" target="_blank" rel="noopener noreferrer" id="telegram-link" class="flex items-center gap-3 bg-gradient-to-r from-blue-400 to-blue-500 hover:from-blue-500 hover:to-blue-600 rounded-lg p-3 transition-all transform hover:scale-105">
+                        <span class="text-xl md:text-2xl">📲</span>
+                        <div class="text-right">
+                            <p class="font-semibold text-xs md:text-sm">تلگرام</p>
+                            <p class="text-xs opacity-90" id="telegram-username">@aquasport</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bottom Bar -->
+        <div class="border-t border-gray-700 pt-6 text-center">
+            <p id="footer-text" class="text-gray-300 mb-2 text-xs md:text-sm">
+                © 2026 مجتمع ورزشی آرتمان تمامی حقوق محفوظ است.
+            </p>
+            <p class="text-gray-400 text-xs md:text-sm">ساخته شده با ❤️ برای ورزشکاران</p>
+        </div>
+    </div>
+</footer>
+
+<!-- Login Modal -->
+<div id="loginModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 p-4" onclick="closeLoginModal(event)">
+    <div class="bg-white rounded-xl md:rounded-2xl max-w-md w-full p-6 md:p-8 shadow-2xl" onclick="event.stopPropagation()">
+        <div class="text-center mb-6 md:mb-8">
+            <div class="w-16 h-16 md:w-20 md:h-20 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full mx-auto mb-3 md:mb-4 flex items-center justify-center text-3xl md:text-4xl text-white shadow-lg">
+                🔐
+            </div>
+            <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-2">ورود به پنل کاربری</h2>
+            <p class="text-gray-600 text-sm md:text-base">لطفاً اطلاعات خود را وارد کنید</p>
+        </div>
+        <form id="loginForm" class="space-y-4">
+            <div>
+                <label for="loginPhone" class="block text-gray-700 font-semibold mb-2 text-sm md:text-base">شماره موبایل</label>
+                <input type="tel" id="loginPhone" placeholder="09123456789" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 text-left form-input" required>
+            </div>
+            <div>
+                <label for="loginPassword" class="block text-gray-700 font-semibold mb-2 text-sm md:text-base">رمز عبور</label>
+                <div class="relative">
+                    <input type="password" id="loginPassword" placeholder="رمز عبور خود را وارد کنید" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 form-input" required>
+                    <button type="button" onclick="togglePassword()" class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700">
+                        <span id="eyeIcon">👁️</span>
+                    </button>
+                </div>
+            </div>
+            <div class="bg-blue-50 border-r-4 border-blue-500 p-3 md:p-4 rounded text-xs md:text-sm">
+                <p class="text-gray-700 mb-2"><strong>اطلاعات ورود پیش‌فرض:</strong></p>
+                <p class="text-gray-600 mb-1">📱 شماره: <span class="font-mono">09123456789</span></p>
+                <p class="text-gray-600">🔑 رمز: <span class="font-mono">1234</span></p>
+            </div>
+            <button type="submit" id="loginBtn" class="w-full bg-gradient-to-r from-blue-500 to-purple-600 text-white py-3 rounded-lg font-semibold hover:from-blue-600 hover:to-purple-700 transition-all text-sm md:text-base">
+                ورود به پنل
+            </button>
+            <button type="button" onclick="closeLoginModal()" class="w-full bg-gray-200 text-gray-700 py-3 rounded-lg font-semibold hover:bg-gray-300 transition-all text-sm md:text-base">
+                انصراف
+            </button>
+        </form>
+    </div>
+</div>
+
+<script>
+    // ==================== بخش اسکرول افقی بی‌نهایت ====================
+    
+    // داده‌های کارت‌های خدمات استخر
+    const poolServices = [
+        {
+            icon: "🏊‍♂️",
+            title: "شنا آزاد",
+            description: "لذت شنا در استخر بزرگ استاندارد با آب تمیز و گرم",
+            gradient: "card-gradient-1"
+        },
+        {
+            icon: "🧖‍♂️",
+            title: "جکوزی VIP",
+            description: "استراحت در جکوزی لوکس با ماساژ حباب و آروماتراپی",
+            gradient: "card-gradient-2"
+        },
+        {
+            icon: "🧖",
+            title: "سونای خشک",
+            description: "سم‌زدایی و پاک‌سازی پوست در سونای مدرن فنلاندی",
+            gradient: "card-gradient-3"
+        },
+        {
+            icon: "👨‍🏫",
+            title: "آموزش شنا",
+            description: "کلاس‌های آموزشی با مربیان مجرب برای تمام سنین",
+            gradient: "card-gradient-4"
+        },
+        {
+            icon: "🧖‍♀️",
+            title: "ماساژ آبی",
+            description: "ریلکس کامل با ماساژ درمانی در محیط آبی آرامش‌بخش",
+            gradient: "card-gradient-5"
+        },
+        {
+            icon: "👶",
+            title: "استخر کودک",
+            description: "فضای ایمن و شاد برای بازی و شنا کودکان عزیز",
+            gradient: "card-gradient-6"
+        },
+        {
+            icon: "🌊",
+            title: "استخر موج",
+            description: "تجربه هیجان‌انگیز موج‌سواری در استخر موج مصنوعی",
+            gradient: "card-gradient-7"
+        },
+        {
+            icon: "🛁",
+            title: "سرسره آبی",
+            description: "سرسره‌های متنوع و مهیج برای تمام سنین و سلیقه‌ها",
+            gradient: "card-gradient-8"
+        }
+    ];
+
+    function createServiceCard(service, index, isClone = false) {
+        return `
+            <div class="service-card ${isClone ? 'service-card-clone' : 'service-card-original'}" 
+                 data-index="${index}"
+                 onclick="openServiceModal('${service.icon}', '${service.title}', '${service.description}')">
+                <div class="h-full ${service.gradient} relative overflow-hidden">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <span class="text-6xl md:text-7xl opacity-20">${service.icon}</span>
+                    </div>
+                    <div class="service-card-content">
+                        <h3 class="text-xl font-bold mb-2">${service.title}</h3>
+                        <p class="text-sm opacity-90">${service.description}</p>
+                    </div>
+                    <div class="absolute top-4 left-4">
+                        <span class="text-white text-4xl">${service.icon}</span>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    function initInfiniteScroll() {
+        const container = document.getElementById('infiniteScroll');
+        
+        // پاک کردن محتوای قبلی
+        container.innerHTML = '';
+        
+        // ایجاد سه نسخه از کارت‌ها برای حلقه بی‌نهایت
+        // برای RTL: اول کارت‌های اصلی، سپس دو بار کلون
+        for (let i = 0; i < 3; i++) {
+            poolServices.forEach((service, index) => {
+                container.innerHTML += createServiceCard(service, index, i > 0);
+            });
+        }
+        
+        // تنظیم عرض کانتینر بر اساس تعداد کارت‌ها
+        const cardWidth = 280; // عرض هر کارت
+        const margin = 16; // margin هر کارت
+        const totalCards = poolServices.length * 3;
+        const totalWidth = (cardWidth + margin * 2) * totalCards;
+        container.style.width = `${totalWidth}px`;
+        
+        // تنظیم موقعیت اولیه برای RTL (راست به چپ)
+        container.style.transform = 'translateX(0)';
+    }
+
+    function openServiceModal(icon, title, description) {
+        alert(`${icon} ${title}\n\n${description}`);
+    }
+
+    // ==================== مدیریت هامبورگر منو ====================
+    function openMobileMenu() {
+        document.getElementById('mobileMenu').classList.add('active');
+        document.getElementById('menuOverlay').classList.add('active');
+        document.getElementById('hamburgerBtn').classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeMobileMenu() {
+        document.getElementById('mobileMenu').classList.remove('active');
+        document.getElementById('menuOverlay').classList.remove('active');
+        document.getElementById('hamburgerBtn').classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    // ==================== کاروسل هیرو ====================
+    let currentSlideIndex = 0;
+    const totalSlides = 5;
+    let heroAutoPlayInterval;
+
+    function updateHeroCarousel() {
+        const carousel = document.getElementById('heroCarousel');
+        carousel.style.transform = `translateX(${currentSlideIndex * 100}%)`;
+        
+        const dots = document.querySelectorAll('.hero-dot');
+        dots.forEach((dot, index) => {
+            if (index === currentSlideIndex) {
+                dot.style.opacity = '1';
+                dot.style.width = '24px';
+            } else {
+                dot.style.opacity = '0.5';
+                dot.style.width = '12px';
+            }
+        });
+    }
+
+    // توابع ناوبری اصلاح شده برای RTL
+    function nextSlide() {
+        currentSlideIndex = (currentSlideIndex + 1) % totalSlides;
+        updateHeroCarousel();
+        resetHeroAutoPlay();
+    }
+
+    function prevSlide() {
+        currentSlideIndex = (currentSlideIndex - 1 + totalSlides) % totalSlides;
+        updateHeroCarousel();
+        resetHeroAutoPlay();
+    }
+
+    function goToSlide(index) {
+        currentSlideIndex = index;
+        updateHeroCarousel();
+        resetHeroAutoPlay();
+    }
+
+    function startHeroAutoPlay() {
+        heroAutoPlayInterval = setInterval(() => {
+            nextSlide();
+        }, 3000);
+    }
+
+    function resetHeroAutoPlay() {
+        clearInterval(heroAutoPlayInterval);
+        startHeroAutoPlay();
+    }
+
+    // ==================== کاروسل مربیان ====================
+    let currentCoachIndex = 0;
+    const totalCoaches = 2;
+    let coachAutoPlayInterval;
+
+    function updateCoachCarousel() {
+        const carousel = document.getElementById('coachesCarousel');
+        carousel.style.transform = `translateX(${currentCoachIndex * 100}%)`;
+        
+        const dots = document.querySelectorAll('.coach-dot');
+        dots.forEach((dot, index) => {
+            if (index === currentCoachIndex) {
+                dot.classList.remove('bg-gray-300', 'w-3', 'h-3');
+                dot.classList.add('bg-blue-500', 'w-4', 'h-4');
+            } else {
+                dot.classList.remove('bg-blue-500', 'w-4', 'h-4');
+                dot.classList.add('bg-gray-300', 'w-3', 'h-3');
+            }
+        });
+    }
+
+    // توابع ناوبری مربیان اصلاح شده برای RTL
+    function nextCoach() {
+        currentCoachIndex = (currentCoachIndex + 1) % totalCoaches;
+        updateCoachCarousel();
+        resetCoachAutoPlay();
+    }
+
+    function prevCoach() {
+        currentCoachIndex = (currentCoachIndex - 1 + totalCoaches) % totalCoaches;
+        updateCoachCarousel();
+        resetCoachAutoPlay();
+    }
+
+    function goToCoach(index) {
+        currentCoachIndex = index;
+        updateCoachCarousel();
+        resetCoachAutoPlay();
+    }
+
+    function startCoachAutoPlay() {
+        coachAutoPlayInterval = setInterval(() => {
+            nextCoach();
+        }, 4000);
+    }
+
+    function resetCoachAutoPlay() {
+        clearInterval(coachAutoPlayInterval);
+        startCoachAutoPlay();
+    }
+
+    // ==================== مدیریت فرم‌ها ====================
+    function openLoginModal() {
+        document.getElementById('loginModal').classList.remove('hidden');
+        document.getElementById('loginModal').classList.add('flex');
+    }
+
+    function closeLoginModal(event) {
+        if (event && event.target !== event.currentTarget) return;
+        document.getElementById('loginModal').classList.add('hidden');
+        document.getElementById('loginModal').classList.remove('flex');
+    }
+
+    function togglePassword() {
+        const passwordInput = document.getElementById('loginPassword');
+        const eyeIcon = document.getElementById('eyeIcon');
+        
+        if (passwordInput.type === 'password') {
+            passwordInput.type = 'text';
+            eyeIcon.textContent = '🙈';
+        } else {
+            passwordInput.type = 'password';
+            eyeIcon.textContent = '👁️';
+        }
+    }
+
+    // ==================== SDKها و کانفیگ ====================
+    const defaultConfig = {
+        background_color: "#667eea",
+        secondary_color: "#764ba2",
+        text_color: "#1f2937",
+        primary_action_color: "#3b82f6",
+        secondary_action_color: "#10b981",
+        font_family: "Vazirmatn",
+        font_size: 16,
+        site_title: "مجتمع ورزشی آرتمان",
+        pool_title: "استخر عمومی",
+        pool_description: "استخر مدرن با آب گرم و سرد، مناسب برای تمام سنین. امکانات کامل شامل رختکن، دوش و سونا",
+        football_title: "مدرسه فوتبال",
+        football_description: "آموزش حرفه‌ای فوتبال توسط مربیان باتجربه. مناسب برای کودکان و نوجوانان",
+        contact_title: "تماس با ما",
+        footer_text: "© 2026 مجتمع ورزشی آرتمان. تمامی حقوق محفوظ است.",
+        footer_about: "مجتمع ورزشی آرتمان با بیش از 10 سال سابقه، ارائه‌دهنده بهترین خدمات ورزشی در سطح شهر",
+        footer_phone: "08646223232",
+        footer_email: "info@aquasport.ir",
+        footer_address: "خمینی فیروز آباد مجتمع کارگران",
+        instagram_username: "@aquasport",
+        instagram_link: "https://instagram.com/aquasport",
+        eitaa_username: "@aquasport",
+        eitaa_link: "https://eitaa.com/aquasport",
+        telegram_username: "@aquasport",
+        telegram_link: "https://t.me/aquasport"
+    };
+
+    async function onConfigChange(config) {
+        // اعمال تغییرات کانفیگ
+        const customFont = config.font_family || defaultConfig.font_family;
+        const baseSize = config.font_size || defaultConfig.font_size;
+        
+        // اعمال فونت
+        document.body.style.fontFamily = `${customFont}, system-ui, sans-serif`;
+        
+        // اعمال متن‌ها
+        document.getElementById('site-title').textContent = config.site_title || defaultConfig.site_title;
+        document.getElementById('pool-title').textContent = config.pool_title || defaultConfig.pool_title;
+        document.getElementById('pool-description').textContent = config.pool_description || defaultConfig.pool_description;
+        document.getElementById('football-title').textContent = config.football_title || defaultConfig.football_title;
+        document.getElementById('football-description').textContent = config.football_description || defaultConfig.football_description;
+        document.getElementById('contact-title').textContent = config.contact_title || defaultConfig.contact_title;
+        document.getElementById('footer-text').textContent = config.footer_text || defaultConfig.footer_text;
+        document.getElementById('footer-about').textContent = config.footer_about || defaultConfig.footer_about;
+        document.getElementById('footer-phone').textContent = config.footer_phone || defaultConfig.footer_phone;
+        document.getElementById('footer-email').textContent = config.footer_email || defaultConfig.footer_email;
+        document.getElementById('footer-address').textContent = config.footer_address || defaultConfig.footer_address;
+        document.getElementById('instagram-username').textContent = config.instagram_username || defaultConfig.instagram_username;
+        document.getElementById('instagram-link').href = config.instagram_link || defaultConfig.instagram_link;
+        document.getElementById('eitaa-username').textContent = config.eitaa_username || defaultConfig.eitaa_username;
+        document.getElementById('eitaa-link').href = config.eitaa_link || defaultConfig.eitaa_link;
+        document.getElementById('telegram-username').textContent = config.telegram_username || defaultConfig.telegram_username;
+        document.getElementById('telegram-link').href = config.telegram_link || defaultConfig.telegram_link;
+    }
+
+    // ==================== فرم تماس ====================
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const submitBtn = document.getElementById('submitBtn');
+        const originalText = submitBtn.textContent;
+        
+        submitBtn.textContent = 'در حال ارسال...';
+        submitBtn.disabled = true;
+        
+        // شبیه‌سازی ارسال فرم
+        setTimeout(() => {
+            alert('پیام شما با موفقیت ارسال شد!');
+            document.getElementById('contactForm').reset();
+            submitBtn.textContent = originalText;
+            submitBtn.disabled = false;
+        }, 1500);
+    });
+
+    // ==================== فرم لاگین ====================
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const phone = document.getElementById('loginPhone').value;
+        const password = document.getElementById('loginPassword').value;
+        
+        // لاگین پیش‌فرض
+        if (phone === '09123456789' && password === '1234') {
+            alert('ورود موفقیت‌آمیز بود!');
+            closeLoginModal();
+        } else {
+            alert('شماره موبایل یا رمز عبور اشتباه است');
+        }
+    });
+
+    // ==================== مقداردهی اولیه ====================
+    document.addEventListener('DOMContentLoaded', function() {
+        // مقداردهی اسکرول بی‌نهایت
+        initInfiniteScroll();
+        
+        // مقداردهی کاروسل‌ها
+        updateHeroCarousel();
+        updateCoachCarousel();
+        
+        // شروع اتوپلی
+        startHeroAutoPlay();
+        startCoachAutoPlay();
+        
+        // رویدادهای هامبورگر
+        document.getElementById('hamburgerBtn').addEventListener('click', openMobileMenu);
+        document.getElementById('menuOverlay').addEventListener('click', closeMobileMenu);
+        
+        // بستن منو با دکمه اسکیپ
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeMobileMenu();
+            }
+        });
+        
+        // اسکرول نرم برای لینک‌ها
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // جلوگیری از اسکرول عمودی در کارت‌های افقی در موبایل
+        const serviceCards = document.querySelectorAll('.service-card');
+        serviceCards.forEach(card => {
+            card.addEventListener('touchstart', function(e) {
+                this.startX = e.touches[0].clientX;
+            });
+            
+            card.addEventListener('touchmove', function(e) {
+                if (!this.startX) return;
+                
+                const diffX = e.touches[0].clientX - this.startX;
+                if (Math.abs(diffX) > 10) {
+                    e.preventDefault();
+                }
+            });
+        });
+    });
+
+    // ==================== مدیریت ریسپانسیو ====================
+    window.addEventListener('resize', function() {
+        // ریست اسکرول بی‌نهایت در تغییر سایز
+        initInfiniteScroll();
+    });
+</script>
+</body>
+</html>
